@@ -1,0 +1,11 @@
+C:\Users\Softsuave\OneDrive\Desktop\New folder\SecureApp\src\SecureApp.Domain\bin\Debug\net8.0\SecureApp.Domain.deps.json
+C:\Users\Softsuave\OneDrive\Desktop\New folder\SecureApp\src\SecureApp.Domain\bin\Debug\net8.0\SecureApp.Domain.dll
+C:\Users\Softsuave\OneDrive\Desktop\New folder\SecureApp\src\SecureApp.Domain\bin\Debug\net8.0\SecureApp.Domain.pdb
+C:\Users\Softsuave\OneDrive\Desktop\New folder\SecureApp\src\SecureApp.Domain\obj\Debug\net8.0\SecureApp.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Softsuave\OneDrive\Desktop\New folder\SecureApp\src\SecureApp.Domain\obj\Debug\net8.0\SecureApp.Domain.AssemblyInfoInputs.cache
+C:\Users\Softsuave\OneDrive\Desktop\New folder\SecureApp\src\SecureApp.Domain\obj\Debug\net8.0\SecureApp.Domain.AssemblyInfo.cs
+C:\Users\Softsuave\OneDrive\Desktop\New folder\SecureApp\src\SecureApp.Domain\obj\Debug\net8.0\SecureApp.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Softsuave\OneDrive\Desktop\New folder\SecureApp\src\SecureApp.Domain\obj\Debug\net8.0\SecureApp.Domain.dll
+C:\Users\Softsuave\OneDrive\Desktop\New folder\SecureApp\src\SecureApp.Domain\obj\Debug\net8.0\refint\SecureApp.Domain.dll
+C:\Users\Softsuave\OneDrive\Desktop\New folder\SecureApp\src\SecureApp.Domain\obj\Debug\net8.0\SecureApp.Domain.pdb
+C:\Users\Softsuave\OneDrive\Desktop\New folder\SecureApp\src\SecureApp.Domain\obj\Debug\net8.0\ref\SecureApp.Domain.dll

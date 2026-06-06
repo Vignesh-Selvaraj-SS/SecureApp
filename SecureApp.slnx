@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SecureApp.API/SecureApp.API.csproj" />
+    <Project Path="src/SecureApp.Application/SecureApp.Application.csproj" />
+    <Project Path="src/SecureApp.Domain/SecureApp.Domain.csproj" />
+    <Project Path="src/SecureApp.Infrastructure/SecureApp.Infrastructure.csproj" />
+  </Folder>
+</Solution>
