@@ -1,0 +1,15 @@
+<section class="card">
+  <h2>Users</h2>
+  <p>Uses the existing SecureApp backend controllers under /api/Users.</p>
+  <div style="display:grid; gap: 12px; max-width: 460px;">
+    <input [(ngModel)]="token" placeholder="Bearer token" />
+    <div style="display:flex; gap: 8px; flex-wrap: wrap;">
+      <button type="button" (click)="loadUsers()">Load Users</button>
+      <button type="button" (click)="loadProfile()">Load Profile</button>
+    </div>
+    <p>{{ message }}</p>
+    <ul>
+      <li *ngFor="let user of users">{{ user?.email || user?.name || 'User' }}</li>
+    </ul>
+  </div>
+</section>

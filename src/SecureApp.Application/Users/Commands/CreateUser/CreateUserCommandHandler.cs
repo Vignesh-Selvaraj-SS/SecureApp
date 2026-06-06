@@ -1,9 +1,7 @@
 using System;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
 using SecureApp.Application.Common.Interfaces;
 using SecureApp.Domain.Entities;
 using SecureApp.Domain.Enums;
@@ -13,11 +11,15 @@ namespace SecureApp.Application.Users.Commands.CreateUser;
 public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Guid>
 {
     private readonly IApplicationDbContext _context;
+    private readonly IUserRepository _userRepository;
+    private readonly IRoleRepository _roleRepository;
     private readonly IPasswordHasher _passwordHasher;
 
-    public CreateUserCommandHandler(IApplicationDbContext context, IPasswordHasher passwordHasher)
+    public CreateUserCommandHandler(IApplicationDbContext context, IUserRepository userRepository, IRoleRepository roleRepository, IPasswordHasher passwordHasher)
     {
         _context = context;
+        _userRepository = userRepository;
+        _roleRepository = roleRepository;
         _passwordHasher = passwordHasher;
     }
 
@@ -41,8 +43,7 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Guid>
         // Load roles and attach them
         foreach (var roleName in request.Roles)
         {
-            var role = await _context.Roles
-                .FirstOrDefaultAsync(r => r.Name.ToLower() == roleName.ToLower(), cancellationToken);
+            var role = await _roleRepository.GetByNameAsync(roleName, cancellationToken);
 
             if (role == null)
             {
@@ -51,13 +52,13 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Guid>
                     Name = roleName,
                     Description = $"Role dynamically created for user allocation: {roleName}"
                 };
-                _context.Roles.Add(role);
+                await _roleRepository.AddAsync(role, cancellationToken);
             }
 
             user.Roles.Add(role);
         }
 
-        _context.Users.Add(user);
+        await _userRepository.AddAsync(user, cancellationToken);
         await _context.SaveChangesAsync(cancellationToken);
 
         return user.Id;

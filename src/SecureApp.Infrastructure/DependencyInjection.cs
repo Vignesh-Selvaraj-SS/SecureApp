@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using SecureApp.Application.Common.Interfaces;
 using SecureApp.Infrastructure.Persistence;
+using SecureApp.Infrastructure.Persistence.Repositories;
 using SecureApp.Infrastructure.Services;
 
 namespace SecureApp.Infrastructure;
@@ -21,6 +22,8 @@ public static class DependencyInjection
 
         // Bind Interface to EF DbContext
         services.AddScoped<IApplicationDbContext>(provider => provider.GetRequiredService<ApplicationDbContext>());
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IRoleRepository, RoleRepository>();
 
         // Register Services
         services.AddScoped<IPasswordHasher, PasswordHasher>();

@@ -1,0 +1,17 @@
+<section class="card">
+  <h2>Authentication</h2>
+  <p>Calls the real ASP.NET Core endpoints in the SecureApp backend.</p>
+  <div style="display:grid; gap: 12px; max-width: 420px;">
+    <input [(ngModel)]="model.email" placeholder="Email" />
+    <input [(ngModel)]="model.password" placeholder="Password" type="password" />
+    <input [(ngModel)]="model.firstName" placeholder="First name" />
+    <input [(ngModel)]="model.lastName" placeholder="Last name" />
+    <div style="display:flex; gap: 8px; flex-wrap: wrap;">
+      <button type="button" (click)="login()">Login</button>
+      <button type="button" (click)="register()">Register</button>
+      <button type="button" (click)="loadMe()">Load Me</button>
+    </div>
+    <p *ngIf="token">Token: {{ token }}</p>
+    <p>{{ message }}</p>
+  </div>
+</section>
